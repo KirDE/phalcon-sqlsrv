@@ -35,9 +35,9 @@ class Sqlsrv extends \Phalcon\Db\Adapter\Pdo\AbstractPdo implements \Phalcon\Db\
      *
      * @return bool
      */
-    public function connect(?array $descriptor = []): void
+    public function connect(array $descriptor = []): void
     {
-        if (is_null($descriptor) === true) {
+        if (empty($descriptor) === true) {
             $descriptor = $this->descriptor;
         }
 

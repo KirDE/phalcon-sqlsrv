@@ -53,7 +53,7 @@ class Sqlsrv extends Dialect
      * echo $sql; // SELECT * FROM robots WITH (UPDLOCK)
      * </code>
      */
-    public function forUpdate(string $sqlQuery): string
+    public function forUpdate(string $sqlQuery, string $modifier = ''): string
     {
         return $sqlQuery . ' WITH (UPDLOCK) ';
     }
@@ -66,7 +66,7 @@ class Sqlsrv extends Dialect
      * echo $sql; // SELECT * FROM robots WITH (NOLOCK)
      * </code>
      */
-    public function sharedLock(string $sqlQuery): string
+    public function sharedLock(string $sqlQuery, string $modifier = ''): string
     {
         return $sqlQuery . ' WITH (NOLOCK) ';
     }
