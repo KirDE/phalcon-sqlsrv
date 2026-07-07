@@ -538,7 +538,7 @@ class Sqlsrv extends Dialect
      *
      * @return string
      */
-    public function dropTable(string $tableName, string $schemaName = null, bool $ifExists = true): string
+    public function dropTable(string $tableName, string $schemaName, bool $ifExists = true): string
     {
         $table = $this->prepareTable($tableName, $schemaName);
 
@@ -679,7 +679,7 @@ class Sqlsrv extends Dialect
      *
      * @return string
      */
-    public function listViews($schemaName = null)
+    public function listViews(?string $schemaName = null): string
     {
         $sql = 'SELECT TABLE_NAME AS view_name FROM INFORMATION_SCHEMA.VIEWS';
         if ($schemaName) {
@@ -803,7 +803,7 @@ class Sqlsrv extends Dialect
      *
      * @return string
      */
-    public function getPrimaryKey($table, $schema = null)
+    public function getPrimaryKey(string $table, ?string $schema = null): string
     {
         $sql = "exec sp_pkeys @table_name = '{$table}'";
         if ($schema) {

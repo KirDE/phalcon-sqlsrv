@@ -284,7 +284,7 @@ class Sqlsrv extends \Phalcon\Db\Adapter\Pdo\AbstractPdo implements \Phalcon\Db\
      *
      * @return bool|\Phalcon\Db\ResultInterface
      */
-    public function query($sqlStatement, $bindParams = [], $bindTypes = [])
+    public function query(string $sqlStatement, array $bindParams = [], array $bindTypes = []): \Phalcon\Db\ResultInterface|bool
     {
         $eventsManager = $this->eventsManager;
 
